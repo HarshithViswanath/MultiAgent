@@ -25,3 +25,5 @@ langsmith
 
 # Optional development/testing tools
 pytest
+flask
+gunicorn
