@@ -2,12 +2,10 @@
 
 A Flask web app where **multiple AI agents work together** to research a topic. Each agent has a focused role (for example searching, writing, and reviewing), and a pipeline coordinates them to produce a final answer along with feedback on its quality.
 
-🔗 **Live Demo:** [add your deployed link here]
-🎬 **Demo Video:** [add a YouTube/Loom link here]
+🔗 **Live Demo:**(https://multiagent-2muf.onrender.com/)
 
 ![Screenshot](docs/screenshot.png)
-
-<!-- Add a screenshot or GIF at docs/screenshot.png -->
+![alt text](image.png)
 
 ---
 
