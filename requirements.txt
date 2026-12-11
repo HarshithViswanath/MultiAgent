@@ -24,6 +24,6 @@ pydantic
 langsmith
 
 # Optional development/testing tools
-pytest
+langchain-google-genai
 flask
 gunicorn
