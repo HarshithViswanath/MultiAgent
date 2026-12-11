@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ResearchAI — Research done by a team of agents</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="progress" id="progress"></div>
+    <div class="glow" id="glow"></div>
+
+    <header class="top">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 24 24" width="22" height="22">
+          <rect x="2" y="2" width="9" height="20" rx="4.5" fill="#f5e642" />
+          <rect
+            x="13"
+            y="2"
+            width="9"
+            height="20"
+            rx="4.5"
+            fill="#fff"
+            opacity=".9"
+          />
+        </svg>
+        Research<span>AI</span>
+      </a>
+      <nav>
+        <a href="#how" id="howLink">How it works</a>
+        <button class="pill-btn" id="newBtn" type="button">New research</button>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <div id="home">
+        <section class="hero">
+          <p class="badge fu" style="--d: 0.05s">
+            <i></i>Four agents. One report.
+          </p>
+          <h1 id="h1" data-t="Research, done by|a team of AI agents.">
+            Research, done by a team of AI agents.
+          </h1>
+          <p class="sub fu" style="--d: 0.7s">
+            Search, read, write and critique. Ask a question and get a sourced
+            report with an honest score.
+          </p>
+
+          <div class="term fu" style="--d: 0.85s">
+            <span class="pr">$</span>
+            <input
+              id="topic"
+              type="text"
+              placeholder='research "future of solid-state batteries"'
+              autocomplete="off"
+              aria-label="Research topic"
+            />
+            <button id="researchBtn" class="cta" type="button" data-magnetic>
+              Start research
+              <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+          <div class="chips fu" id="examples" style="--d: 1s">
+            <button type="button">Quantum computing in 2026</button>
+            <button type="button">Impact of AI on healthcare</button>
+            <button type="button">Rise of vertical farming</button>
+          </div>
+        </section>
+
+        <section class="how" id="how">
+          <h2 class="rev">Small steps. A complete report.</h2>
+          <p class="lead rev">
+            Each agent does one job well, then hands over to the next.
+          </p>
+          <div class="cards">
+            <article class="fcard rev">
+              <code>01 · search()</code>
+              <h3>Search agent</h3>
+              <p>
+                Queries the live web and collects titles, links and snippets
+                from reliable sources.
+              </p>
+            </article>
+            <article class="fcard rev">
+              <code>02 · scrape()</code>
+              <h3>Reader agent</h3>
+              <p>
+                Picks the most relevant page and reads it for deeper detail.
+              </p>
+            </article>
+            <article class="fcard rev">
+              <code>03 · write()</code>
+              <h3>Writer</h3>
+              <p>
+                Turns everything gathered into a structured report with findings
+                and sources.
+              </p>
+            </article>
+            <article class="fcard rev">
+              <code>04 · review()</code>
+              <h3>Critic</h3>
+              <p>
+                Scores the report out of 10 and lists strengths and what to
+                improve.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <section id="loading" class="hidden" aria-live="polite">
+        <h2 class="load-title" id="loadTitle">Agents are working…</h2>
+        <ol class="pipe">
+          <li>
+            <span class="node"
+              ><svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="6" />
+                <path d="m20 20-4.2-4.2" /></svg></span
+            ><b>Search</b><small>Finds sources</small>
+          </li>
+          <li>
+            <span class="node"
+              ><svg viewBox="0 0 24 24">
+                <path d="M5 4h10l4 4v12H5zM14 4v5h5" /></svg></span
+            ><b>Reader</b><small>Reads the best page</small>
+          </li>
+          <li>
+            <span class="node"
+              ><svg viewBox="0 0 24 24">
+                <path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3" /></svg></span
+            ><b>Writer</b><small>Drafts the report</small>
+          </li>
+          <li>
+            <span class="node"
+              ><svg viewBox="0 0 24 24">
+                <path d="m5 12 4.5 4.5L19 7" /></svg></span
+            ><b>Critic</b><small>Scores the result</small>
+          </li>
+        </ol>
+      </section>
+
+      <section id="results" class="hidden">
+        <div class="r-head">
+          <div>
+            <p class="badge"><i></i>Report ready</p>
+            <h2 id="rTitle"></h2>
+          </div>
+          <div class="r-actions">
+            <button class="pill-btn" id="copyBtn" type="button">
+              Copy report
+            </button>
+            <button class="pill-btn" id="printBtn" type="button">
+              Save as PDF
+            </button>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="card report">
+            <div class="md" id="report"></div>
+          </article>
+          <aside class="side">
+            <div class="card score rev">
+              <h3>Critic score</h3>
+              <div class="ring">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ff4d8d" />
+                      <stop offset=".5" stop-color="#8b5cf6" />
+                      <stop offset="1" stop-color="#3b82f6" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="trk" cx="60" cy="60" r="52" />
+                  <circle class="val" id="ringVal" cx="60" cy="60" r="52" />
+                </svg>
+                <div><strong id="scoreNum">–</strong><span>/ 10</span></div>
+              </div>
+              <p class="verdict" id="verdict"></p>
+            </div>
+            <div class="card rev">
+              <h3>Strengths</h3>
+              <ul class="tick" id="strengths"></ul>
+            </div>
+            <div class="card rev">
+              <h3>Areas to improve</h3>
+              <ul class="warn" id="improve"></ul>
+            </div>
+            <div class="card rev">
+              <h3>Sources</h3>
+              <div class="src" id="sources"></div>
+            </div>
+          </aside>
+        </div>
+        <details class="card raw rev">
+          <summary>Raw search results</summary>
+          <pre id="searchResults"></pre>
+        </details>
+        <details class="card raw rev">
+          <summary>Scraped content</summary>
+          <pre id="scrapedContent"></pre>
+        </details>
+        <details class="card raw hidden" id="fbRawWrap">
+          <summary>Full critic feedback</summary>
+          <pre id="feedback"></pre>
+        </details>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+# Core LangChain framework and LCEL (Runnables)
+langchain>=1.0,<2.0
+langchain-core>=1.0,<2.0
+
+# Agent orchestration (ReAct-style agents and multi-agent workflows)
+langgraph>=1.0,<2.0
+
+
+# Tavily web-search integrationuv python install 3.12
+langchain-tavily
+
+# Web scraping and HTML parsing
+beautifulsoup4
+requests
+lxml
+
+# Environment variables and configuration
+python-dotenv
+
+# Data validation / structured agent outputs
+pydantic
+
+# Optional: tracing, debugging, and evaluation with LangSmith
+langsmith
+
+# Optional development/testing tools
+pytest
